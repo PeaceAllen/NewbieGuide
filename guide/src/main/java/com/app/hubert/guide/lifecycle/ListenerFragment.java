@@ -1,6 +1,7 @@
 package com.app.hubert.guide.lifecycle;
 
-import android.app.Fragment;
+
+import androidx.fragment.app.Fragment;
 
 import com.app.hubert.guide.util.LogUtil;
 

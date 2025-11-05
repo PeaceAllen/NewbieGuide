@@ -1,29 +1,22 @@
 package com.app.hubert.guide.core;
 
 import android.app.Activity;
-import android.app.Fragment;
-import android.app.FragmentManager;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.RelativeLayout;
+
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.app.hubert.guide.NewbieGuide;
 import com.app.hubert.guide.lifecycle.FragmentLifecycleAdapter;
 import com.app.hubert.guide.lifecycle.ListenerFragment;
-import com.app.hubert.guide.lifecycle.V4ListenerFragment;
 import com.app.hubert.guide.listener.OnGuideChangedListener;
-import com.app.hubert.guide.listener.OnLayoutInflatedListener;
 import com.app.hubert.guide.listener.OnPageChangedListener;
 import com.app.hubert.guide.model.GuidePage;
-import com.app.hubert.guide.model.RelativeGuide;
 import com.app.hubert.guide.util.LogUtil;
-import com.app.hubert.guide.util.ScreenUtils;
 
 import java.lang.reflect.Field;
 import java.security.InvalidParameterException;
@@ -42,7 +35,7 @@ public class Controller {
 
     private Activity activity;
     private Fragment fragment;
-    private android.support.v4.app.Fragment v4Fragment;
+    // private android.support.v4.app.Fragment v4Fragment;
     private OnGuideChangedListener onGuideChangedListener;
     private OnPageChangedListener onPageChangedListener;
     private String label;
@@ -59,7 +52,7 @@ public class Controller {
     public Controller(Builder builder) {
         this.activity = builder.activity;
         this.fragment = builder.fragment;
-        this.v4Fragment = builder.v4Fragment;
+        // this.v4Fragment = builder.v4Fragment;
         this.onGuideChangedListener = builder.onGuideChangedListener;
         this.onPageChangedListener = builder.onPageChangedListener;
         this.label = builder.label;
@@ -246,7 +239,9 @@ public class Controller {
         //fragment监听销毁界面关闭引导层
         if (fragment != null && Build.VERSION.SDK_INT > Build.VERSION_CODES.JELLY_BEAN) {
             compatibleFragment(fragment);
-            FragmentManager fm = fragment.getChildFragmentManager();
+            // FragmentManager fm = fragment.getChildFragmentManager();
+            FragmentManager fm = fragment.getParentFragmentManager();
+
             ListenerFragment listenerFragment = (ListenerFragment) fm.findFragmentByTag(LISTENER_FRAGMENT);
             if (listenerFragment == null) {
                 listenerFragment = new ListenerFragment();
@@ -260,38 +255,16 @@ public class Controller {
                 }
             });
         }
-
-        if (v4Fragment != null && v4Fragment.isAdded()) {
-            android.support.v4.app.FragmentManager v4Fm = v4Fragment.getChildFragmentManager();
-            V4ListenerFragment v4ListenerFragment = (V4ListenerFragment) v4Fm.findFragmentByTag(LISTENER_FRAGMENT);
-            if (v4ListenerFragment == null) {
-                v4ListenerFragment = new V4ListenerFragment();
-                v4Fm.beginTransaction().add(v4ListenerFragment, LISTENER_FRAGMENT).commitAllowingStateLoss();
-            }
-            v4ListenerFragment.setFragmentLifecycle(new FragmentLifecycleAdapter() {
-                @Override
-                public void onDestroyView() {
-                    LogUtil.i("v4ListenerFragment.onDestroyView");
-                    remove();
-                }
-            });
-        }
     }
 
     private void removeListenerFragment() {
         //隐藏引导层时移除监听fragment
         if (fragment != null && Build.VERSION.SDK_INT > Build.VERSION_CODES.JELLY_BEAN) {
-            FragmentManager fm = fragment.getChildFragmentManager();
+            // FragmentManager fm = fragment.getChildFragmentManager();
+            FragmentManager fm = fragment.getParentFragmentManager();
             ListenerFragment listenerFragment = (ListenerFragment) fm.findFragmentByTag(LISTENER_FRAGMENT);
             if (listenerFragment != null) {
                 fm.beginTransaction().remove(listenerFragment).commitAllowingStateLoss();
-            }
-        }
-        if (v4Fragment != null) {
-            android.support.v4.app.FragmentManager v4Fm = v4Fragment.getChildFragmentManager();
-            V4ListenerFragment v4ListenerFragment = (V4ListenerFragment) v4Fm.findFragmentByTag(LISTENER_FRAGMENT);
-            if (v4ListenerFragment != null) {
-                v4Fm.beginTransaction().remove(v4ListenerFragment).commitAllowingStateLoss();
             }
         }
     }

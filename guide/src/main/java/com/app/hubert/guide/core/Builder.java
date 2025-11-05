@@ -1,9 +1,10 @@
 package com.app.hubert.guide.core;
 
 import android.app.Activity;
-import android.app.Fragment;
 import android.text.TextUtils;
 import android.view.View;
+
+import androidx.fragment.app.Fragment;
 
 import com.app.hubert.guide.listener.OnGuideChangedListener;
 import com.app.hubert.guide.listener.OnPageChangedListener;
@@ -15,7 +16,7 @@ import java.util.List;
 public class Builder {
     Activity activity;
     Fragment fragment;
-    android.support.v4.app.Fragment v4Fragment;
+    // android.support.v4.app.Fragment v4Fragment;
     String label;
     boolean alwaysShow;//总是显示 default false
     View anchor;//锚点view
@@ -33,10 +34,10 @@ public class Builder {
         this.activity = fragment.getActivity();
     }
 
-    public Builder(android.support.v4.app.Fragment v4Fragment) {
-        this.v4Fragment = v4Fragment;
-        this.activity = v4Fragment.getActivity();
-    }
+    // public Builder(android.support.v4.app.Fragment v4Fragment) {
+    //     this.v4Fragment = v4Fragment;
+    //     this.activity = v4Fragment.getActivity();
+    // }
 
     /**
      * 引导层显示的锚点，即根布局，不设置的话默认是decorView
@@ -128,7 +129,7 @@ public class Builder {
         if (TextUtils.isEmpty(label)) {
             throw new IllegalArgumentException("the param 'label' is missing, please call setLabel()");
         }
-        if (activity == null && (fragment != null || v4Fragment != null)) {
+        if (activity == null && (fragment != null /* || v4Fragment != null */)) {
             throw new IllegalStateException("activity is null, please make sure that fragment is showing when call NewbieGuide");
         }
     }
