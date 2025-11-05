@@ -88,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "引导页切换：" + page, Toast.LENGTH_SHORT).show();
                     }
                 })
-                .alwaysShow(true)//是否每次都显示引导层，默认false，只显示一次
+                .alwaysShow(false)//是否每次都显示引导层，默认false，只显示一次
                 .addGuidePage(//添加一页引导页
                         GuidePage.newInstance()//创建一个实例
                                 .addHighLight(button)//添加高亮的view
