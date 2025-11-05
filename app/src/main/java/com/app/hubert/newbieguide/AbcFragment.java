@@ -1,13 +1,14 @@
 package com.app.hubert.newbieguide;
 
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.app.hubert.guide.core.Controller;
 import com.app.hubert.guide.listener.OnGuideChangedListener;
@@ -53,7 +54,7 @@ public class AbcFragment extends Fragment {
         TextView textView = (TextView) view.findViewById(R.id.tv);
         textView.setText("fragment:" + text);
         if ("2".equals(text)) {
-            NewbieGuide.with(this)//传入fragment
+            NewbieGuide.with(requireActivity())//传入fragment
                     .setLabel("guide2")//设置引导层标示，必传！否则报错
                     .alwaysShow(true)
                     .setOnGuideChangedListener(new OnGuideChangedListener() {
