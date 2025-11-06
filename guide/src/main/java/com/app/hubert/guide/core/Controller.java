@@ -238,9 +238,8 @@ public class Controller {
     private void addListenerFragment() {
         //fragment监听销毁界面关闭引导层
         if (fragment != null && Build.VERSION.SDK_INT > Build.VERSION_CODES.JELLY_BEAN) {
-            compatibleFragment(fragment);
-            // FragmentManager fm = fragment.getChildFragmentManager();
-            FragmentManager fm = fragment.getParentFragmentManager();
+
+            FragmentManager fm = fragment.getChildFragmentManager();
 
             ListenerFragment listenerFragment = (ListenerFragment) fm.findFragmentByTag(LISTENER_FRAGMENT);
             if (listenerFragment == null) {
@@ -260,30 +259,11 @@ public class Controller {
     private void removeListenerFragment() {
         //隐藏引导层时移除监听fragment
         if (fragment != null && Build.VERSION.SDK_INT > Build.VERSION_CODES.JELLY_BEAN) {
-            // FragmentManager fm = fragment.getChildFragmentManager();
-            FragmentManager fm = fragment.getParentFragmentManager();
+            FragmentManager fm = fragment.getChildFragmentManager();
             ListenerFragment listenerFragment = (ListenerFragment) fm.findFragmentByTag(LISTENER_FRAGMENT);
             if (listenerFragment != null) {
                 fm.beginTransaction().remove(listenerFragment).commitAllowingStateLoss();
             }
-        }
-    }
-
-    /**
-     * For bug of Fragment in Android
-     * https://issuetracker.google.com/issues/36963722
-     *
-     * @param fragment
-     */
-    private void compatibleFragment(Fragment fragment) {
-        try {
-            Field childFragmentManager = Fragment.class.getDeclaredField("mChildFragmentManager");
-            childFragmentManager.setAccessible(true);
-            childFragmentManager.set(fragment, null);
-        } catch (NoSuchFieldException e) {
-            throw new RuntimeException(e);
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
         }
     }
 
